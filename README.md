@@ -15,5 +15,5 @@ Use approved AI services and sanitized data. Qualified personnel, current permit
 
 Original MIT license and attribution retained.
 
-## Municipal shift simulator (v2)
-The home page now opens a dispatch queue with DPW, POTW and support tracks. Seven new tickets include conflicting updates, offline scripted AI examples or optional live AI, handoff coaching and a locally saved after-action report. Scores are heuristic training feedback, not certification. The older workspace remains at `/workspace` as supplemental practice.
+## Version 3
+The root URL redirects to the practice library at `/workspace`. Department-grouped exercises and a light slate/orange interface replace the dispatch simulator. Existing browser progress and server-side AI settings are retained.
