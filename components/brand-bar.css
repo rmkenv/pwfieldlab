@@ -1,0 +1,13 @@
+/* Matches the Pipewrench app's top bar. */
+.pw-bar{background:#1f4e79;color:#fff;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:10px 20px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pw-bar a{color:#fff;text-decoration:none}
+.pw-lockup{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;white-space:nowrap}
+.pw-lockup b{font-weight:500;color:#ffd27a}
+.pw-mark{width:32px;height:32px;flex:none}
+.pw-bar nav{display:flex;flex:1;flex-wrap:wrap;gap:2px}
+.pw-bar nav a{padding:7px 10px;border-radius:8px;font-size:.88rem;white-space:nowrap}
+.pw-bar nav a:hover{background:#ffffff1f}
+.pw-bar nav a[aria-current=page]{background:#fff;color:#1f4e79;font-weight:600}
+.pw-bar .pw-product{background:#e8a317;color:#1d1f22;font-weight:600;font-size:.88rem;padding:8px 13px;border-radius:8px;white-space:nowrap}
+.pw-bar a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+@media(max-width:700px){.pw-bar{padding:10px 15px}.pw-bar nav{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}}
