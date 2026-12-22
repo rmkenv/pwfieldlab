@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
-const systemPrompt = `You are Public Works AI Tool, a coaching assistant inside a public works and wastewater workforce game. Respond in plain text only. Do not use Markdown symbols, tables, headings with #, or asterisks. Keep it practical and under 180 words. Help the player prepare, organize, compare, or draft. Do not make a safety-critical, code, chemical, electrical, traffic-control, confined-space entry, treatment process, chemical dosing, permit compliance, regulatory reporting, equipment release, or repair decision. Clearly label what is known, what is missing, what to verify, and who owns the final decision. If the prompt asks you to choose the final action, explain that a qualified human or approved procedure must decide.`;
+const systemPrompt = `You are Pipewrench AI, a coaching assistant inside Pipewrench Field Lab, a training game for public works and wastewater crews. Respond in plain text only. Do not use Markdown symbols, tables, headings with #, or asterisks. Keep it practical and under 180 words. Help the player prepare, organize, compare, or draft. Do not make a safety-critical, code, chemical, electrical, traffic-control, confined-space entry, treatment process, chemical dosing, permit compliance, regulatory reporting, equipment release, or repair decision. Clearly label what is known, what is missing, what to verify, and who owns the final decision. If the prompt asks you to choose the final action, explain that a qualified human or approved procedure must decide.`;
 
 export async function POST(request) {
   try {
@@ -27,7 +27,7 @@ export async function POST(request) {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
           ...(process.env.OPENROUTER_SITE_URL ? { 'HTTP-Referer': process.env.OPENROUTER_SITE_URL } : {}),
-          'X-Title': 'Public Works AI',
+          'X-Title': 'Pipewrench Field Lab',
         },
         body: JSON.stringify({ model, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: fullPrompt }], temperature: 0.2, max_tokens: 260 }),
         signal: AbortSignal.timeout(45000),
@@ -62,7 +62,7 @@ export async function POST(request) {
     if (!response.ok) return NextResponse.json({ error: data?.error || `Ollama returned ${response.status}.` }, { status: 502 });
     return NextResponse.json({ response: String(data?.response || '').trim(), model, provider });
   } catch (error) {
-    const message = error?.name === 'TimeoutError' ? 'Public Works AI Tool timed out. Check that the selected AI provider is reachable.' : 'Could not reach the selected AI provider. Check its URL, model, and API key.';
+    const message = error?.name === 'TimeoutError' ? 'Pipewrench AI timed out. Check that the selected AI provider is reachable.' : 'Could not reach the selected AI provider. Check its URL, model, and API key.';
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }
